@@ -1,0 +1,299 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the saree collection at Sri Durga Collections.">
+<title>Sri Durga Collections | Saree Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#641e31;--wine-dark:#401222;--gold:#b18a50;--cream:#faf6ef;--ink:#30241e;--line:#e7dbcc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--cream);font-family:Montserrat,Arial,sans-serif}
+button,a,input{font:inherit}
+a{color:inherit}
+img{display:block;max-width:100%}
+header{background:#fffdf9;border-bottom:1px solid var(--line)}
+.nav{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--wine)}
+.logo{width:64px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:white;border:1px solid #dfccae;flex-shrink:0}
+.brand-name{font:600 21px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.035em}
+.brand-name small{display:block;font:600 9px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.26em;margin-top:5px}
+.nav-link{font-size:11px;letter-spacing:.15em;font-weight:600;text-decoration:none;white-space:nowrap}
+.hero{max-width:1320px;margin:26px auto 0;padding:0 28px}
+.hero-inner{display:grid;grid-template-columns:1fr;place-items:center;background:radial-gradient(ellipse at 86% 10%, #bb89584d 0%, transparent 54%),radial-gradient(ellipse at 10% 92%, #a9576240 0%, transparent 50%),linear-gradient(125deg,#401222 0%,#681f34 52%,#925c43 100%);border:1px solid #a36e52;padding:44px 24px;overflow:hidden;min-height:385px;color:#fff9ee}
+.hero-copy{text-align:center;padding:12px 0}
+.hero-logo{width:108px;height:108px;margin:0 auto 18px;border-radius:50%;object-fit:cover;border:3px solid #d9b577;background:#fff}
+.hero-copy h1{font:500 clamp(39px,4.4vw,66px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
+.hero-copy p{font-size:13px;line-height:1.7;color:#f0dbc7;margin:0 auto 24px;max-width:280px}
+.hero-link{display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:#f5e4c9;color:#552032;padding:12px 22px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.10em}
+.hero-link:hover{background:#fff2d8}
+.collection{max-width:1200px;margin:0 auto;padding:55px 28px 65px}
+.collection-heading{text-align:center;margin-bottom:28px}
+.collection-heading h2{font:500 clamp(36px,5vw,53px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 10px;color:var(--wine)}
+.collection-heading p{font-size:12px;color:#76655c;margin:0;line-height:1.6}
+.sold-counter{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;margin:20px auto 0;padding:18px 24px;width:fit-content;max-width:100%;background:#fffdf9;border:1px solid #dfccae;border-radius:8px;color:var(--wine);font-size:13px;font-weight:600;line-height:1.5}
+.sold-ring{--sold-progress:0%;width:126px;height:126px;padding:9px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--wine) 0%,var(--gold) var(--sold-progress),#ecdfce var(--sold-progress),#ecdfce 100%);box-shadow:0 3px 14px #641e3112}
+.sold-ring-center{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fffdf9;border-radius:50%}
+.sold-counter strong{font:600 42px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--wine)}
+.sold-ring-total{font-size:11px;color:#76655c;font-weight:500}
+.sold-message{text-align:center;font-size:13px}
+.sold-counter[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.photo{position:relative;display:block;border:1px solid var(--line);padding:0;border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in;aspect-ratio:4/5}
+.sold-badge{position:absolute;z-index:1;top:8px;right:8px;padding:6px 11px;border:1px solid #e3bc83;border-radius:4px;background:var(--wine);color:#fff9ee;font-size:clamp(10px,2.2vw,12px);font-weight:700;letter-spacing:.10em;line-height:1.2;box-shadow:0 2px 6px #40122240;pointer-events:none}
+.photo img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.photo.is-sold img{opacity:.45}
+.photo:hover img{transform:scale(1.025)}
+.photo:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gallery-empty{grid-column:1/-1;text-align:center;color:#76655c;padding:30px 12px}
+.local-preview{max-width:480px;margin:20px auto;padding:15px;border:1px dashed var(--gold);text-align:center}
+.local-preview p{font-size:12px;line-height:1.5;margin:0 0 10px}
+.local-preview input{max-width:100%;font-size:12px}
+footer{text-align:center;padding:38px 20px;border-top:1px solid var(--line);color:var(--wine);background:#f4ecdf}
+footer .logo{margin:0 auto 12px;width:78px}
+footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
+.viewer{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#191313f5;color:#fff}
+.viewer[open]{display:flex;align-items:center;justify-content:center}
+.viewer::backdrop{background:#140e0ef2}
+.viewer figure{margin:0;max-width:82vw;text-align:center}
+.viewer figure img{margin:auto;max-width:82vw;max-height:84dvh;object-fit:contain}
+.viewer figcaption{font-size:12px;line-height:1.5;color:#eadfd3;margin-top:12px;overflow-wrap:anywhere}
+.viewer button{border:0;background:#3a26269e;color:#fff;min-width:44px;min-height:44px;font:34px Georgia,serif;cursor:pointer;border-radius:50%}
+.viewer button[hidden]{display:none}
+.close{position:absolute;right:16px;top:16px}.previous,.next{position:absolute;top:46%}.previous{left:10px}.next{right:10px}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr;padding:28px;gap:20px}.hero-copy{padding:0}.hero-logo{width:84px;height:84px;margin-bottom:12px}.hero-inner{min-height:auto}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){.nav{padding:10px 15px;gap:8px}.logo{width:50px}.brand{gap:8px}.brand-name{font-size:18px}.nav-link{font-size:9px;letter-spacing:.05em}.hero{margin-top:12px;padding:0 12px}.hero-inner{padding:24px 12px 14px;gap:18px}.hero-copy p{margin-bottom:18px}.collection{padding:38px 12px 45px}.gallery{gap:8px}.photo{aspect-ratio:3/4}.viewer figure,.viewer figure img{max-width:88vw}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Main navigation"><a class="brand" href="#top"><img class="logo" src="sdc-logo.jpg" alt="Sri Durga Collections"><span class="brand-name">Sri Durga<small>COLLECTIONS</small></span></a><a class="nav-link" href="#collection">THE COLLECTION</a></nav></header>
+<main id="top">
+<section class="hero" aria-label="Sri Durga Collections banner"><div class="hero-inner">
+<div class="hero-copy"><img class="hero-logo" src="sdc-logo.jpg" alt="Sri Durga Collections logo"><h1>Beautiful sarees,<br>beautiful moments.</h1><p>Explore our saree collection.</p><a class="hero-link" href="#collection">VIEW COLLECTION</a></div>
+</div></section>
+<section class="collection" id="collection">
+<div class="collection-heading"><h2>Our Saree Collection</h2><p id="gallery-count" aria-live="polite">Select any photo to view it larger.</p>
+<div class="sold-counter" id="sold-counter" hidden><div class="sold-ring" id="sold-ring" aria-hidden="true"><div class="sold-ring-center"><strong id="sold-count">0</strong><span class="sold-ring-total" id="sold-ring-total"></span></div></div><span class="sold-message" id="sold-message" aria-hidden="true">0 items sold and we are still counting.</span><span id="sold-status" class="sr-only" role="status"></span></div></div>
+<div id="local-preview" class="local-preview" hidden><p>Local preview: select your catalogue folder to see its photos.</p><input id="folder-input" type="file" webkitdirectory multiple aria-label="Select catalogue folder"><p style="margin-top:12px">Optional: select your sold.txt file.</p><input id="sold-file-input" type="file" accept=".txt,text/plain" aria-label="Select sold.txt file"></div>
+<div id="gallery" class="gallery"></div>
+<noscript><p class="gallery-empty">Please enable JavaScript to view the catalogue.</p></noscript>
+</section></main>
+<footer><img class="logo" src="sdc-logo.jpg" alt=""><p>Sri Durga Collections</p></footer>
+<dialog class="viewer" aria-label="Photo viewer"><button class="close" aria-label="Close photo viewer">×</button><button class="previous" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="next" aria-label="Next photo">›</button></dialog>
+<template id="catalogue-data">
+{%- assign allowed = '.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp' | split: ',' -%}
+{%- for file in site.static_files -%}
+  {%- assign prefix = file.path | slice: 0, 11 -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if prefix == '/catalogue/' and allowed contains extension -%}
+    {%- assign parts = file.path | remove_first: '/' | split: '/' -%}
+    {%- capture image_url -%}
+      {%- for part in parts -%}
+        {{- part | url_encode | replace: '+', '%20' -}}{%- unless forloop.last -%}/{%- endunless -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    <i data-src="{{ image_url | escape }}" data-name="{{ file.name | escape }}" data-path="{{ file.path | escape }}"></i>
+  {%- endif -%}
+{%- endfor -%}
+</template>
+<script>
+(() => {
+  'use strict';
+  const gallery = document.querySelector('#gallery');
+  const count = document.querySelector('#gallery-count');
+  const soldCounter = document.querySelector('#sold-counter');
+  const soldRing = document.querySelector('#sold-ring');
+  const soldRingTotal = document.querySelector('#sold-ring-total');
+  const soldCount = document.querySelector('#sold-count');
+  const soldMessage = document.querySelector('#sold-message');
+  const soldStatus = document.querySelector('#sold-status');
+  const viewer = document.querySelector('.viewer');
+  const image = viewer.querySelector('figure img');
+  const caption = viewer.querySelector('figcaption');
+  const previous = viewer.querySelector('.previous');
+  const next = viewer.querySelector('.next');
+  const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+  // Manual display totals; SOLD photo labels still use sold.txt and filenames.
+  const MANUAL_SOLD_COUNT = 56;
+  const MANUAL_TOTAL_COUNT = 201;
+  let photos = [], current = 0, localUrls = [], counterFrame = null;
+  let soldCodes = new Set(), localEntries = [], localSoldVersion = 0;
+  // Detect SOLD as a separate word in the basename, regardless of case.
+  // Separators can be spaces, underscores, hyphens or digits; "unsold" is not sold.
+  function isSold(name) {
+    return /(?:^|[^a-z])sold(?:$|[^a-z])/i.test(name.replace(/\.[^.]+$/, ''));
+  }
+  // SSA 9, SSA-9, SSA_9 and SSA9 all identify the same saree.
+  function normalizeCode(value) {
+    return value.trim().toUpperCase().replace(/^([A-Z]+)[\s_-]*(\d+)/, '$1-$2');
+  }
+  function parseSoldCodes(text) {
+    const codes = new Set();
+    for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+      if (!line.trim() || line.trim().startsWith('#')) continue;
+      let prefix = '';
+      for (const part of line.split(',')) {
+        let code = normalizeCode(part);
+        if (!code) continue;
+        if (/^\d+$/.test(code) && prefix) code = prefix + '-' + code;
+        const match = code.match(/^([A-Z]+)-\d+$/);
+        prefix = match ? match[1] : '';
+        codes.add(code);
+      }
+    }
+    return codes;
+  }
+  function sareeKey(photo, knownCodes) {
+    const stem = normalizeCode(photo.name.replace(/\.[^.]+$/, '').trim().toUpperCase()
+      .replace(/(^|[^A-Z])SOLD(?=$|[^A-Z])/g, '$1').replace(/[\s_.()\-]+$/g, '').trim());
+    // Longer codes win when several codes share a prefix.
+    const matched = knownCodes.find(code => stem === code ||
+      (stem.startsWith(code) && /^[\s_.()\-]/.test(stem.slice(code.length))));
+    if (matched) return 'code:' + matched;
+    // Conventional codes at the start: SDC001, SDC-001, A123 or 001.
+    const prefix = stem.match(/^(?:[A-Z]+[ _-]?)?\d+[A-Z0-9]*(?=$|[\s_.()\-])/);
+    if (prefix) return 'code:' + prefix[0];
+    // For other filenames, retain their full identity (apart from a SOLD marker).
+    const folder = photo.path.slice(0, Math.max(0, photo.path.lastIndexOf('/') + 1));
+    return 'file:' + folder + stem;
+  }
+  async function loadSoldCodes() {
+    try {
+      const response = await fetch('./sold.txt', {cache:'no-store'});
+      if (response.ok) soldCodes = parseSoldCodes(await response.text());
+      else if (response.status !== 404) throw new Error('HTTP ' + response.status);
+    } catch (error) {
+      console.warn('Could not read sold.txt; using filename-based SOLD status.', error);
+    }
+  }
+  function animateSoldCounter(total, catalogueTotal) {
+    if (counterFrame !== null) cancelAnimationFrame(counterFrame);
+    counterFrame = null;
+    soldCounter.hidden = catalogueTotal === 0;
+    const message = n => n + ' ' + (n === 1 ? 'item' : 'items') + ' sold and we are still counting.';
+    soldRingTotal.textContent = 'of ' + catalogueTotal;
+    soldStatus.textContent = catalogueTotal ? total + ' of ' + catalogueTotal + ' sarees sold and we are still counting.' : '';
+    const update = fraction => {
+      const displayed = Math.floor(total * fraction);
+      soldCount.textContent = String(displayed);
+      soldMessage.textContent = message(displayed);
+      soldRing.style.setProperty('--sold-progress', (catalogueTotal ? 100 * total / catalogueTotal * fraction : 0) + '%');
+    };
+    update(0);
+    if (!catalogueTotal || total === 0) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      update(1);
+      return;
+    }
+    const started = performance.now();
+    const duration = 1600;
+    const tick = now => {
+      const progress = Math.min(1, Math.max(0, (now - started) / duration));
+      update(1 - Math.pow(1 - progress, 3));
+      if (progress < 1) counterFrame = requestAnimationFrame(tick);
+      else { update(1); counterFrame = null; }
+    };
+    counterFrame = requestAnimationFrame(tick);
+  }
+  function comparePhotos(a,b) {
+    return collator.compare(a.path,b.path) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+  }
+  function show(index) {
+    if (!photos.length) return;
+    current = (index + photos.length) % photos.length;
+    image.src = photos[current].src;
+    image.alt = photos[current].name;
+    caption.textContent = photos[current].name.replace(/\.[^.]+$/, '') + ' · ' + (current + 1) + ' / ' + photos.length;
+  }
+  function makeImage(photo) {
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.name.replace(/\.[^.]+$/, '');
+    img.decoding = 'async';
+    img.loading = 'lazy';
+    return img;
+  }
+  function render(items) {
+    if (viewer.open) viewer.close();
+    const knownCodes = [...soldCodes].sort((a,b) => b.length - a.length);
+    const keyed = items.map(photo => ({...photo, key:sareeKey(photo, knownCodes)}));
+    const soldKeys = new Set(keyed.filter(photo => isSold(photo.name) ||
+      (photo.key.startsWith('code:') && soldCodes.has(photo.key.slice(5)))).map(photo => photo.key));
+    photos = keyed.map(photo => ({...photo, sold:soldKeys.has(photo.key)})).sort(comparePhotos);
+    gallery.replaceChildren();
+    const fragment = document.createDocumentFragment();
+    photos.forEach((photo,index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = photo.sold ? 'photo is-sold' : 'photo';
+      button.setAttribute('aria-label','View ' + photo.name + (photo.sold ? ' (sold)' : ''));
+      button.append(makeImage(photo));
+      if (photo.sold) {
+        const badge = document.createElement('span');
+        badge.className = 'sold-badge';
+        badge.textContent = 'SOLD';
+        badge.setAttribute('aria-hidden','true');
+        button.append(badge);
+      }
+      button.addEventListener('click',() => { show(index); viewer.showModal(); });
+      fragment.append(button);
+    });
+    gallery.append(fragment);
+    count.textContent = photos.length ? photos.length + ' catalogue photos · Tap any photo to enlarge' : 'New catalogue photos will appear here soon.';
+    animateSoldCounter(MANUAL_SOLD_COUNT, MANUAL_TOTAL_COUNT);
+    previous.hidden = next.hidden = photos.length < 2;
+  }
+  viewer.querySelector('.close').addEventListener('click',() => viewer.close());
+  previous.addEventListener('click',() => show(current-1));
+  next.addEventListener('click',() => show(current+1));
+  viewer.addEventListener('click',e => { if(e.target===viewer) viewer.close(); });
+  document.addEventListener('keydown',e => {
+    if (!viewer.open) return;
+    if (e.key==='ArrowLeft') { e.preventDefault(); show(current-1); }
+    if (e.key==='ArrowRight') { e.preventDefault(); show(current+1); }
+  });
+  const local = location.protocol === 'file:';
+  if (local) {
+    document.querySelector('#local-preview').hidden = false;
+    document.querySelector('#folder-input').addEventListener('change',e => {
+      const files = Array.from(e.target.files).filter(f => /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name));
+      const oldUrls = localUrls;
+      localUrls = [];
+      const entries = files.map(f => {
+        const src = URL.createObjectURL(f); localUrls.push(src);
+        return {src, name:f.name, path:f.webkitRelativePath || f.name};
+      });
+      localEntries = entries;
+      render(localEntries);
+      oldUrls.forEach(URL.revokeObjectURL);
+    });
+    document.querySelector('#sold-file-input').addEventListener('change', async e => {
+      const version = ++localSoldVersion;
+      const file = e.target.files[0];
+      try {
+        const codes = file ? parseSoldCodes(await file.text()) : new Set();
+        if (version !== localSoldVersion) return;
+        soldCodes = codes;
+        render(localEntries);
+      } catch (error) {
+        console.warn('Could not read the selected sold.txt file.', error);
+      }
+    });
+    render([]);
+  } else {
+    const entries = [...document.querySelector('#catalogue-data').content.querySelectorAll('[data-src]')]
+      .map(el => ({src:el.dataset.src,name:el.dataset.name,path:el.dataset.path}))
+      .filter(photo => photo.src && photo.name && photo.path);
+    loadSoldCodes().then(() => render(entries));
+  }
+})();
+</script>
+</body>
+</html>
